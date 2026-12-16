@@ -134,5 +134,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .letter, .bootLine { animation: none; opacity: 1; transform: none; }
+  .bootLine { animation: none; transform: none; }
+  .letter { animation: letterFade 150ms ease forwards; transform: none; animation-delay: 0ms !important; }
+}
+
+/* Fade simples para movimento reduzido */
+@keyframes letterFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }
