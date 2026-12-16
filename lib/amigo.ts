@@ -28,7 +28,7 @@ const copy: Record<string, Record<string, string>> = {
 const locales: Record<string, Record<string, unknown>> = { 'pt-PT': ptPT, 'pt-BR': ptBR, es, fr, en, de, it, ru, zh, ja, hi, ar }
 
 export function t(lang: string, key: string, values: Record<string, string> = {}) {
-  const entry = locales[lang]?.[key] ?? locales.en[key]
+  const entry = locales[lang]?.[key] ?? copy[lang]?.[key] ?? locales.en[key] ?? copy.en[key] ?? copy['pt-PT'][key]
   if (typeof entry !== 'string') return key
   return Object.entries(values).reduce((text, [name, value]) => text.replaceAll(`{${name}}`, value), entry)
 }
