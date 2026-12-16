@@ -160,6 +160,14 @@ export default function AmigoApp({ initialCode }: { initialCode?: string } = {})
 
   // ---------- Carregar dados ----------
 
+  // Limpa tudo o que pertence ao grupo anterior (pessoa, sorteado, chat, fotos e ecrã de sorteio)
+  const resetSession = () => {
+    setSelf(null); setMatch(null); setToken(null); setCandidate(null); setQuery('')
+    setStep(0); setRevealStep(0); setStoryCountdown(3); setGiftPage(0); setShownGiftIds([])
+    setChat([]); setMessage(''); setTurnsLeft(null); setFamilyPhotos([])
+  }
+
+
   const loadOrganizer = async (id: string) => {
     const overview = await organizerOverview(id)
     setOrgId(id)
@@ -190,6 +198,7 @@ export default function AmigoApp({ initialCode }: { initialCode?: string } = {})
     setBusy(true)
     try {
       const data = await joinGroup(c)
+      resetSession()
       setCode(data.code)
       setGroup(fromJoin(data))
       setScreen('group')
@@ -208,6 +217,7 @@ export default function AmigoApp({ initialCode }: { initialCode?: string } = {})
   const enterByToken = async (tok: string) => {
     setBusy(true)
     try {
+      resetSession()
       const p = await myProfile(tok)
       await applyProfile(p, tok)
       setScreen(p.revealed ? 'quiz' : 'group')
@@ -230,6 +240,7 @@ export default function AmigoApp({ initialCode }: { initialCode?: string } = {})
     if (!groupName.trim()) return setNotice(copyText('nameRequired'))
     setBusy(true)
     try {
+      resetSession()
       const created = await apiCreateGroup({ name: groupName.trim(), kind, language: lang, revealAt: new Date(revealAt), autoHours })
       window.localStorage.setItem('amigo:orgGroup', created.id)
       setLastOrgGroup(created.id)
@@ -246,6 +257,7 @@ export default function AmigoApp({ initialCode }: { initialCode?: string } = {})
     if (!lastOrgGroup) return
     setBusy(true)
     try {
+      resetSession()
       await loadOrganizer(lastOrgGroup)
       setScreen('group')
     } catch {
