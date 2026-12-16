@@ -225,3 +225,17 @@ export async function uploadPhoto(token: string, file: File): Promise<void> {
     throw new Error(data.error ?? `photo_${res.status}`)
   }
 }
+
+// ---------- Login opcional do participante ----------
+
+export async function linkParticipant(token: string): Promise<void> {
+  await call('link_participant', { p_token: token })
+}
+
+export async function recoverParticipant(code: string): Promise<string | null> {
+  try {
+    return await call<string>('recover_participant', { p_code: code })
+  } catch {
+    return null
+  }
+}
