@@ -1,0 +1,18 @@
+{
+  "refinements": ["em versão artesanal", "de produção local", "com design intemporal", "numa edição especial"],
+  "descriptions": [
+    "Uma escolha cuidada para tornar os pequenos momentos mais especiais.",
+    "Uma ideia versátil, feita para ser usada e apreciada no dia a dia.",
+    "Um presente com personalidade, pensado para durar para além da ocasião.",
+    "Uma sugestão simples de oferecer e fácil de adaptar aos gostos de cada pessoa."
+  ],
+  "categories": {
+    "Casa": ["Manta de lã merino", "Vaso de cerâmica artesanal", "Candeeiro de leitura portátil", "Difusor de aromas", "Conjunto de lençóis de linho", "Moldura em madeira maciça", "Planta de interior resistente", "Cesto de arrumação em fibra", "Relógio de parede minimalista", "Almofada de apoio lombar"],
+    "Tecnologia": ["Auscultadores sem fios", "Carregador rápido de parede", "Suporte ajustável para portátil", "Coluna Bluetooth compacta", "Luz de leitura USB", "Localizador de objetos", "Bateria portátil de bolso", "Teclado mecânico compacto", "Rato ergonómico sem fios", "Câmara instantânea"],
+    "Experiências": ["Workshop de cerâmica", "Bilhetes para teatro", "Prova de vinhos local", "Aula de escalada indoor", "Passeio guiado pela cidade", "Sessão de degustação de chocolate", "Aula de culinária regional", "Bilhete para concerto", "Escape room para duas pessoas", "Dia de spa"],
+    "Cozinha": ["Azeite de edição especial", "Faca de chef japonesa", "Conjunto de especiarias", "Chaleira de pescoço de ganso", "Tábua de madeira de nogueira", "Livro de receitas sazonais", "Moinho de café manual", "Conjunto de chá de origem", "Frasco de fermentação", "Rolo de massa em madeira"],
+    "Desporto": ["Garrafa térmica de aço", "Tapete de ioga antiderrapante", "Saco de ginásio leve", "Rolo de massagem muscular", "Luvas de ciclismo", "Corda de saltar ajustável", "Meias de caminhada merino", "Banda elástica de treino", "Lanterna de corrida", "Toalha compacta de viagem"],
+    "Beleza": ["Creme de mãos nutritivo", "Óleo corporal de amêndoa", "Conjunto de banho botânico", "Escova de cabelo em madeira", "Bálsamo labial sem perfume", "Máscara de descanso em seda", "Sabonete artesanal", "Necessaire de viagem", "Rolo facial de pedra", "Kit de manicure essencial"],
+    "Livros": ["Romance contemporâneo premiado", "Edição ilustrada de um clássico", "Ensaio sobre criatividade", "Livro de fotografia de viagem", "Contos para ler devagar", "Biografia de uma pessoa inspiradora", "Guia de caminhadas locais", "Livro de poesia bilingue", "Romance policial de estreia", "Atlas de lugares improváveis"]
+  }
+}
