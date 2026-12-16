@@ -152,7 +152,7 @@ export default function AmigoApp({ initialCode }: { initialCode?: string } = {})
       not_organizer: copyText('notFound'),
       group_not_found: copyText('notFound'),
     }
-    return map[errorKey(e)] ?? copyText('drawFailed')
+    return map[errorKey(e)] ?? `${copyText('drawFailed')} [${errorKey(e)}]`
   }
 
   // ---------- Carregar dados ----------
