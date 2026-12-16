@@ -217,3 +217,17 @@ html, body { background: #121212; }
 @media (prefers-reduced-motion: reduce) {
   .story-shell h1 { animation: none; }
 }
+
+/* ===== Página inicial no PC ===== */
+@media (min-width: 1024px) {
+  .story-shell[data-screen="home"] > .z-10 { max-width: 1120px; }
+  .story-shell .home-stage {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-content: center;
+    align-items: center;
+    column-gap: 4rem;
+  }
+  .story-shell .home-stage h1 { font-size: clamp(4rem, 7vw, 6.5rem); }
+  .story-shell .home-stage > :last-child { grid-column: 1 / -1; }
+}
