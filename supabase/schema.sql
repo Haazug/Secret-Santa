@@ -80,17 +80,17 @@ create or replace function public.gen_group_code()
 returns text language plpgsql set search_path = '' as $$
 declare
   alphabet text := 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  code text;
+  v_code text;
   i int;
 begin
   loop
-    code := '';
+    v_code := '';
     for i in 1..6 loop
-      code := code || substr(alphabet, 1 + floor(random() * length(alphabet))::int, 1);
+      v_code := v_code || substr(alphabet, 1 + floor(random() * length(alphabet))::int, 1);
     end loop;
-    exit when not exists (select 1 from public.groups g where g.code = code);
+    exit when not exists (select 1 from public.groups g where g.code = v_code);
   end loop;
-  return code;
+  return v_code;
 end $$;
 
 create or replace function public.is_revealed(p_group uuid)
