@@ -1,4 +1,5 @@
-import { Analytics } from '@vercel/analytics/next'
+import { ConsentBanner } from '@/components/consent-banner'
+import { AnalyticsGate } from '@/components/analytics-gate'
 import type { Metadata, Viewport } from 'next'
 import { Inter, Noto_Naskh_Arabic, Unbounded } from 'next/font/google'
 import './globals.css'
@@ -46,7 +47,8 @@ export default function RootLayout({
     <html lang="pt-PT" className={`bg-background ${bodyFont.variable} ${displayFont.variable} ${arabicFont.variable}`}>
       <body className="font-sans antialiased">
         {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        <ConsentBanner />
+        <AnalyticsGate />
       </body>
     </html>
   )

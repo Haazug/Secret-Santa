@@ -1,0 +1,138 @@
+/* Transição entre ecrãs */
+.enter {
+  animation: enter 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes enter {
+  from { opacity: 0; transform: translateY(12px); filter: blur(12px); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+
+/* Ecrã de interferência (suspense) */
+.interference {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: linear-gradient(90deg,
+    #E8483C 0 16%, #3CE07A 16% 33%, #E6F23C 33% 50%,
+    #3D7BFF 50% 66%, #F09088 66% 83%, #3CE07A 83%);
+  animation: interference 420ms steps(6, end) both;
+}
+.interference::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,0.35) 0 1px, transparent 1px 4px);
+}
+@keyframes interference {
+  0%   { opacity: 0; }
+  15%  { opacity: 0.9; }
+  70%  { opacity: 0.7; }
+  100% { opacity: 0; }
+}
+
+/* Raios de luz em estrela (momento de revelação) */
+.burst {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.burst::before {
+  content: "";
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  left: -280px;
+  top: -280px;
+  background: repeating-conic-gradient(from 0deg, rgba(240,144,136,0.5) 0deg 2deg, transparent 2deg 15deg);
+  -webkit-mask: radial-gradient(circle, transparent 18%, #000 58%);
+          mask: radial-gradient(circle, transparent 18%, #000 58%);
+  animation: burst 600ms ease-out both;
+}
+@keyframes burst {
+  0%   { opacity: 0; transform: scale(0.4); }
+  40%  { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+
+/* Esqueleto de carregamento */
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #202020;
+  border-radius: 16px;
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, #2A2A2A, transparent);
+  transform: translateX(-100%);
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+@keyframes shimmer {
+  to { transform: translateX(100%); }
+}
+
+/* Erro (mini jogo) */
+.shake {
+  animation: shake 300ms ease-in-out;
+}
+@keyframes shake {
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+/* Números com brilho quente (exceção permitida) */
+.glowNum {
+  color: #FFFFFF;
+  text-shadow: 0 0 24px rgba(240, 190, 110, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter, .interference, .interference::after, .burst::before, .skeleton::after, .shake {
+    animation: none;
+  }
+  .interference { display: none; }
+  .burst { display: none; }
+}
+
+.breathe {
+  animation: breathe 2.4s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .breathe { animation: none; }
+}
+
+/* Texto com efeito: letras a entrar uma a uma */
+.letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: letterIn 420ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+@keyframes letterIn {
+  to { opacity: 1; transform: none; }
+}
+
+/* Linha de carregamento inicial */
+.bootLine {
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: bootLine 1.2s cubic-bezier(0.6, 0, 0.2, 1) forwards;
+}
+@keyframes bootLine {
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter, .bootLine { animation: none; opacity: 1; transform: none; }
+}
